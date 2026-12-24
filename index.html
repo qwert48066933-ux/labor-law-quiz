@@ -1,0 +1,1460 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#FFDD00">
+<meta name="description" content="2027 매장 필수! 근로계약·노동법 퀴즈 — 점주님도 알바분도 꼭 알아야 할 12문항">
+<title>2027 매장 필수! 근로계약·노동법 퀴즈</title>
+<style>
+/*
+  Look: MegaMGC café counter family — Mega Yellow (#FFDD00), warm cream (#FFF9E6),
+  espresso ink (#1A1A1A), hard sticker shadows. Jua display / Pretendard reading.
+  Single HTML, no external assets, mobile-first 390×844, centered on desktop.
+*/
+:root{
+  --yellow:#FFDD00;
+  --yellow-hi:#FFEC6B;
+  --yellow-deep:#E5BC00;
+  --cream:#FFF9E6;
+  --cream-2:#FFF3CC;
+  --paper:#FFFDF7;
+  --ink:#1A1A1A;
+  --ink-2:#2B241C;
+  --muted:#6B5E4A;
+  --red:#C93F2B;
+  --red-soft:#FFE7E1;
+  --green:#1E7B45;
+  --green-soft:#E3F5E8;
+  --shadow:0 3px 0 #1A1A1A;
+  --shadow-lg:0 5px 0 #1A1A1A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+html{background:#FFEFB0;}
+body{
+  min-height:100vh; min-height:100dvh;
+  color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  background:#FFEFB0;
+  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit;color:inherit;cursor:pointer;}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2E77B5;outline-offset:2px;}
+[hidden]{display:none !important;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+#app{
+  position:relative; width:100%; max-width:540px; margin:0 auto;
+  min-height:100vh; min-height:100dvh;
+  background:radial-gradient(circle at 50% 0%, #FFF9E6 0%, #FFF6D9 55%, #FFF2C4 100%);
+}
+@media (min-width:620px){
+  #app{border-left:3px solid var(--ink); border-right:3px solid var(--ink); box-shadow:0 0 60px rgba(90,60,0,.18);}
+}
+.screen{display:none;}
+.screen.active{display:block; animation:fadeUp .3s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+
+/* ---------- shared bits ---------- */
+.logo{
+  display:inline-block; font-weight:900; font-size:11px; line-height:1; letter-spacing:.06em;
+  color:var(--ink); background:var(--yellow); border:2.2px solid var(--ink); border-radius:9px;
+  padding:5px 10px 4px; transform:skewX(-6deg); box-shadow:0 2px 0 var(--ink); white-space:nowrap;
+}
+.tag{
+  display:inline-block; font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:12px; line-height:1.1;
+  color:var(--ink); background:var(--paper); border:2.2px solid var(--ink); border-radius:999px;
+  padding:5px 10px 4px; box-shadow:0 2px 0 var(--ink); white-space:nowrap;
+}
+.btn{
+  border:2.5px solid var(--ink); border-radius:16px; background:var(--paper);
+  font-weight:800; font-size:15px; min-height:44px; padding:10px 16px;
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  box-shadow:var(--shadow); transition:transform .08s ease, box-shadow .08s ease, background .12s ease;
+}
+.btn:active{transform:translateY(3px); box-shadow:none;}
+.btn-primary{background:var(--yellow); font-family:'Jua','Pretendard',sans-serif; font-weight:400;}
+.btn-primary:hover{background:#FFE63F;}
+.btn-xl{
+  width:100%; min-height:62px; font-size:22px; margin-top:14px;
+  border-width:3px; border-radius:18px; box-shadow:var(--shadow-lg);
+}
+.btn-xl:active{transform:translateY(4px); box-shadow:0 1px 0 var(--ink);}
+.btn-text{
+  display:block; margin:8px auto 0; background:none; border:none; padding:10px 12px; min-height:44px;
+  font-size:13px; font-weight:800; color:var(--muted); text-decoration:underline;
+}
+
+/* =========================================================
+   START SCREEN
+   ========================================================= */
+#screenStart{
+  padding:calc(10px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom));
+  min-height:100vh; min-height:100dvh;
+  flex-direction:column;
+}
+#screenStart.active{display:flex;}
+.st-main{display:flex; flex-direction:column; margin:auto 0; min-width:0;}
+.st-top{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+.fresh-pill{
+  display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:900; line-height:1;
+  color:var(--yellow); background:var(--ink); border:2px solid var(--ink); border-radius:999px;
+  padding:6px 10px 5px 8px; box-shadow:0 2px 0 rgba(26,26,26,.28); white-space:nowrap;
+}
+.fresh-pill svg{width:13px; height:13px; display:block; flex:0 0 13px;}
+
+.hero-card{
+  position:relative; margin-top:12px; border:3px solid var(--ink); border-radius:26px; overflow:hidden;
+  background:linear-gradient(180deg,#FFF6C2 0%, #FFE761 100%);
+  box-shadow:0 5px 0 var(--ink), 0 16px 28px rgba(150,105,0,.18);
+}
+.hero-card::before{
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background-image:radial-gradient(rgba(196,140,20,.22) 1.7px, transparent 1.8px);
+  background-size:16px 16px; opacity:.75;
+}
+.hero-svg{position:relative; display:block; width:100%; height:auto;}
+
+.hero-title{margin:14px 0 0; text-align:center;}
+.title-kicker{
+  display:inline-block; font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:23px; line-height:1; color:var(--ink); letter-spacing:-.01em;
+  background:var(--yellow); border:2.5px solid var(--ink); border-radius:12px;
+  padding:7px 16px 6px; box-shadow:0 3px 0 var(--ink); transform:rotate(-1.4deg);
+}
+.title-main{
+  display:block; margin-top:10px; font-family:'Jua','Pretendard',sans-serif; font-weight:400;
+  font-size:clamp(24px, 7.2vw, 33px); line-height:1.1; color:var(--ink); letter-spacing:-.025em;
+  word-break:keep-all;
+}
+.title-main em{
+  font-style:normal; display:inline-block; background:var(--yellow);
+  padding:0 8px 2px; border-radius:11px; box-shadow:0 3px 0 var(--ink);
+  transform:rotate(-1deg); margin:0 1px;
+}
+.hero-sub{
+  margin:8px 0 0; text-align:center; font-size:14px; font-weight:800; color:var(--muted);
+  letter-spacing:-.01em; word-break:keep-all;
+}
+
+.pills{display:flex; justify-content:center; gap:7px; flex-wrap:wrap; margin-top:12px;}
+.pill{
+  font-size:12px; font-weight:800; color:var(--ink); background:var(--paper);
+  border:2px solid var(--ink); border-radius:999px; padding:6px 10px 5px; line-height:1.1;
+  box-shadow:0 2px 0 var(--ink); white-space:nowrap;
+}
+.pill b{font-weight:900;}
+.pill-y{background:var(--yellow-hi);}
+
+.btn-start{
+  margin-top:16px; width:100%; min-height:80px; border:3px solid var(--ink); border-radius:22px;
+  background:linear-gradient(180deg,#FFE84A 0%, #FFDD00 58%, #FFD000 100%);
+  box-shadow:0 6px 0 var(--ink), 0 14px 22px rgba(150,105,0,.18);
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  padding:10px 16px; transition:transform .08s ease, box-shadow .08s ease;
+}
+.btn-start:active{transform:translateY(4px); box-shadow:0 2px 0 var(--ink);}
+.btn-start .start-ico{width:50px; height:50px; flex:0 0 50px; display:block;}
+.btn-start .start-ico svg{width:100%; height:100%; display:block;}
+.btn-start .bt{display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left;}
+.btn-start .bt b{font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:28px; line-height:1.05; letter-spacing:-.01em;}
+.btn-start .bt span{font-size:12.5px; font-weight:800; color:#4B3E10;}
+
+.sub-btns{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:11px;}
+.btn-sub{
+  min-height:54px; border:2.5px solid var(--ink); border-radius:16px; background:var(--paper);
+  box-shadow:0 3px 0 var(--ink); font-size:14px; font-weight:800;
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:8px 8px;
+  transition:transform .08s ease, box-shadow .08s ease, background .12s ease;
+}
+.btn-sub:hover{background:#FFF7D2;}
+.btn-sub:active{transform:translateY(3px); box-shadow:none;}
+.btn-sub svg{width:19px; height:19px; flex:0 0 19px; display:block;}
+
+.st-foot{padding-top:12px; text-align:center;}
+#startBestWrap{text-align:center;}
+.best-chip{
+  display:inline-flex; align-items:center; gap:6px; margin:0 0 6px; padding:5px 12px; border-radius:999px;
+  background:var(--paper); border:2px solid var(--ink); box-shadow:0 2px 0 var(--ink);
+  font-size:12px; font-weight:800; color:var(--ink);
+}
+.best-chip b{font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:14px;}
+.foot{margin:0; font-size:10.8px; font-weight:700; color:var(--muted); line-height:1.5; word-break:keep-all;}
+
+/* =========================================================
+   GAME SCREEN
+   ========================================================= */
+#screenGame{padding:0 12px calc(22px + env(safe-area-inset-bottom));}
+.hud{
+  position:sticky; top:0; z-index:30; margin:0 -12px;
+  padding:calc(8px + env(safe-area-inset-top)) 12px 6px;
+  background:linear-gradient(to bottom, rgba(255,247,222,.99) 86%, rgba(255,247,222,0));
+}
+.hud-inner{
+  background:var(--paper); border:2.5px solid var(--ink); border-radius:16px;
+  box-shadow:var(--shadow); padding:6px 9px 8px; display:flex; flex-direction:column; gap:6px;
+}
+.hud-top{display:flex; align-items:center; gap:5px; min-width:0;}
+.hud-top .logo{font-size:9.5px; padding:4px 7px 3px; border-width:2px; flex:0 0 auto;}
+.round-chip{
+  font-family:'Jua','Pretendard',sans-serif; font-size:14px; line-height:1; flex:0 0 auto;
+  background:var(--cream); border:2px solid var(--ink); border-radius:9px;
+  padding:5px 8px 4px; white-space:nowrap;
+}
+.round-chip b{color:#B3321F;}
+.timer{
+  margin-left:auto; display:flex; align-items:center; justify-content:center; gap:4px;
+  background:var(--yellow); border:2px solid var(--ink); border-radius:999px;
+  padding:3px 8px 3px 5px; font-family:'JetBrains Mono','Pretendard',monospace;
+  font-weight:800; font-size:12.5px; line-height:1.1; white-space:nowrap;
+}
+.timer svg{width:15px; height:15px; display:block; flex:0 0 15px;}
+.hud-btn{
+  flex:0 0 auto; min-width:44px; min-height:44px; padding:0 9px;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  background:var(--paper); border:2px solid var(--ink); border-radius:12px;
+  box-shadow:0 2px 0 var(--ink); font-size:12px; font-weight:800; line-height:1;
+}
+.hud-btn:active{transform:translateY(2px); box-shadow:none;}
+.hud-btn svg{width:15px; height:15px; display:block;}
+.gauge-wrap{display:flex; align-items:center; gap:8px;}
+.gauge-bar{flex:1 1 auto; min-width:0; height:10px; border:2px solid var(--ink); border-radius:999px; background:var(--cream); overflow:hidden;}
+.gauge-bar i{
+  display:block; height:100%; width:0%; background:linear-gradient(90deg,#FFDD00,#FF9F43);
+  border-right:2px solid var(--ink); border-radius:999px 0 0 999px;
+  transition:width .35s cubic-bezier(.34,1.56,.64,1);
+}
+.gauge-score{flex:0 0 auto; font-size:11px; font-weight:800; color:var(--muted); white-space:nowrap;}
+.gauge-score b{font-family:'JetBrains Mono','Pretendard',monospace; color:var(--ink); font-size:11.5px;}
+
+.play{display:flex; flex-direction:column; gap:10px; padding-top:10px; min-width:0;}
+.q-card{
+  position:relative; background:var(--paper); border:2.5px solid var(--ink); border-radius:20px;
+  box-shadow:0 4px 0 var(--ink), 0 12px 20px rgba(150,105,0,.10);
+  padding:13px 14px 16px; overflow:hidden;
+}
+.q-card::after{
+  content:''; position:absolute; right:-24px; top:-24px; width:84px; height:84px; border-radius:50%;
+  background:var(--yellow-hi); opacity:.55; pointer-events:none;
+}
+.q-meta{position:relative; display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:9px;}
+.tag-type{background:var(--ink); color:var(--yellow); border-color:var(--ink); font-size:11.5px;}
+.tag-target{font-size:11.5px; background:var(--paper);}
+.tag-target.owner{background:#FFE9C7;}
+.tag-target.staff{background:#E1EFFF;}
+.badge{
+  display:inline-block; font-size:11px; font-weight:900; line-height:1.1; border-radius:999px;
+  padding:5px 9px 4px; border:1.8px solid var(--ink); white-space:nowrap;
+}
+.badge.new{background:var(--yellow); color:var(--ink); box-shadow:0 2px 0 var(--ink);}
+.badge.soft{background:var(--cream); color:#6B4E00;}
+.q-topic{position:relative; margin:0 0 5px; font-family:'Jua','Pretendard',sans-serif; font-size:13px; color:#9A6E00; letter-spacing:.01em;}
+.q-text{position:relative; margin:0; font-size:18.5px; font-weight:800; line-height:1.47; letter-spacing:-.015em; word-break:keep-all; color:var(--ink);}
+
+.options{display:flex; flex-direction:column; gap:8px;}
+.options.ox{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.opt{
+  position:relative; width:100%; min-height:56px; display:flex; align-items:center; gap:10px; text-align:left;
+  background:var(--paper); color:var(--ink); border:2.5px solid var(--ink); border-radius:16px;
+  box-shadow:var(--shadow); padding:9px 12px 9px 10px; font-size:14.5px; font-weight:700;
+  line-height:1.38; letter-spacing:-.01em; word-break:keep-all;
+  transition:transform .07s ease, box-shadow .07s ease, background .12s ease, border-color .12s ease;
+}
+.opt:hover:not(:disabled){background:#FFF7D2;}
+.opt:active:not(:disabled){transform:translateY(3px); box-shadow:none;}
+.opt:disabled{cursor:default;}
+.opt-num{
+  flex:0 0 28px; width:28px; height:28px; border-radius:50%; background:var(--yellow);
+  border:2px solid var(--ink); display:grid; place-items:center;
+  font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:14px; line-height:1;
+}
+.opt-txt{flex:1 1 auto; min-width:0;}
+.opt.correct{background:var(--green-soft); border-color:var(--green); box-shadow:0 3px 0 var(--green);}
+.opt.correct .opt-num{background:var(--green); color:#fff; border-color:var(--green);}
+.opt.wrong{background:var(--red-soft); border-color:var(--red); box-shadow:0 3px 0 var(--red);}
+.opt.wrong .opt-num{background:var(--red); color:#fff; border-color:var(--red);}
+.opt.dim{opacity:.5;}
+.opt-flag{
+  flex:0 0 auto; font-size:10.5px; font-weight:900; line-height:1; padding:4px 6px 3px;
+  border-radius:6px; color:#fff; background:var(--green); white-space:nowrap;
+}
+.opt-flag.mine{background:#A8321F;}
+
+.opt-ox{min-height:112px; flex-direction:column; justify-content:center; align-items:center; gap:8px; text-align:center; padding:12px 8px;}
+.opt-ox .ox-mark{
+  width:48px; height:48px; border-radius:50%; border:3px solid var(--ink); background:var(--paper);
+  display:grid; place-items:center; font-family:'Jua','Pretendard',sans-serif; font-size:25px; line-height:1;
+}
+.opt-ox[data-mark="O"] .ox-mark{color:var(--green);}
+.opt-ox[data-mark="X"] .ox-mark{color:var(--red);}
+.opt-ox .ox-label{font-size:14px; font-weight:800;}
+.opt-ox .opt-flag{position:absolute; top:7px; right:7px;}
+.opt-ox.correct .ox-mark{background:var(--green); color:#fff; border-color:var(--green);}
+.opt-ox.wrong .ox-mark{background:var(--red); color:#fff; border-color:var(--red);}
+
+/* feedback */
+.feedback{
+  background:var(--paper); border:2.5px solid var(--ink); border-radius:18px; box-shadow:0 4px 0 var(--ink);
+  padding:12px; display:flex; flex-direction:column; gap:8px; animation:fadeUp .26s ease both;
+  scroll-margin-top:118px;
+}
+.fb-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.fb-badge{
+  display:inline-flex; align-items:center; gap:6px; font-family:'Jua','Pretendard',sans-serif;
+  font-size:17px; line-height:1.1; border:2px solid var(--ink); border-radius:999px;
+  padding:6px 12px 5px; box-shadow:0 2px 0 var(--ink);
+}
+.fb-badge svg{width:17px; height:17px; display:block; flex:0 0 17px;}
+.fb-badge.ok{background:var(--green-soft); color:var(--green);}
+.fb-badge.miss{background:var(--red-soft); color:#A8321F;}
+.fb-note{margin-left:auto; font-size:11px; font-weight:800; color:var(--muted); white-space:nowrap;}
+.fb-row{background:var(--cream); border:2px solid #E4D5A8; border-radius:12px; padding:8px 10px;}
+.fb-row .lab{
+  display:inline-block; font-size:10.5px; font-weight:900; line-height:1.2; border-radius:6px;
+  padding:2px 6px; margin-bottom:4px; background:var(--yellow); color:var(--ink); border:1.5px solid var(--ink);
+}
+.fb-row p{margin:0; font-size:13.3px; font-weight:700; line-height:1.48; word-break:keep-all; color:#3D3428;}
+.fb-row.ev .lab{background:var(--yellow);}
+.fb-row.ca .lab{background:#FFC9A3;}
+.fb-row.tip .lab{background:#CDEFD8;}
+.fb-row.answer{background:#E9F7EE; border-color:var(--green);}
+.fb-row.answer .lab{background:var(--green); color:#fff; border-color:var(--green);}
+.fb-row.answer p{font-weight:800; color:var(--ink);}
+.fb-row.picked{background:var(--red-soft); border-color:#E6A79A;}
+.fb-row.picked .lab{background:#A8321F; color:#fff; border-color:#A8321F;}
+.fb-row .note{margin-top:4px; font-size:12px; font-weight:800; color:#A8321F; line-height:1.4; word-break:keep-all;}
+.btn-next{width:100%; min-height:54px; font-size:19px; margin-top:2px; border-width:3px; border-radius:16px; box-shadow:0 4px 0 var(--ink);}
+.btn-next:active{transform:translateY(3px); box-shadow:0 1px 0 var(--ink);}
+
+/* =========================================================
+   RESULT SCREEN
+   ========================================================= */
+#screenResult{padding:calc(12px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));}
+.res-top{display:flex; justify-content:center; align-items:center; gap:6px; flex-wrap:wrap;}
+.medal{position:relative; width:172px; height:172px; margin:10px auto 0;}
+.medal svg{width:100%; height:100%; display:block;}
+.medal-score{
+  position:absolute; left:0; right:0; top:44%; transform:translateY(-50%);
+  display:flex; align-items:baseline; justify-content:center; gap:2px; pointer-events:none;
+}
+.medal-score b{font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:47px; line-height:1; color:var(--ink);}
+.medal-score span{font-size:14px; font-weight:900; color:var(--ink);}
+.res-cap{margin:5px 0 0; text-align:center; font-size:12px; font-weight:900; color:var(--muted); letter-spacing:.1em;}
+.res-rank{margin:2px 0 0; text-align:center; font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:30px; line-height:1.15; letter-spacing:-.01em;}
+.res-line{margin:6px 0 0; text-align:center; font-size:13.5px; font-weight:700; color:#4A4030; line-height:1.45; word-break:keep-all;}
+.res-best{margin:7px 0 0; text-align:center; font-size:12.5px; font-weight:800; color:var(--muted);}
+.res-best.new{color:var(--ink);}
+.new-badge{
+  display:inline-block; margin-left:5px; font-size:10px; font-weight:900; letter-spacing:.04em;
+  color:var(--ink); background:var(--yellow); border:1.6px solid var(--ink); border-radius:999px;
+  padding:2px 6px 1px; transform:translateY(-1px);
+}
+.card{
+  background:var(--paper); border:2.5px solid var(--ink); border-radius:18px; box-shadow:var(--shadow);
+  padding:11px 12px;
+}
+.sum-card{margin-top:12px;}
+.card-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px;}
+.card-head h2{margin:0; font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:17px;}
+.card-head span{font-family:'Jua','Pretendard',sans-serif; font-size:14px; color:#8A6A00;}
+.sum-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:7px;}
+.sum-cell{
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  background:var(--cream); border:2px solid #E4D5A8; border-radius:12px; padding:8px 4px 7px;
+}
+.sum-cell.ok{background:#FFF6C7; border-color:var(--ink);}
+.sum-label{font-size:10.5px; font-weight:800; line-height:1.15; color:var(--muted); text-align:center;}
+.sum-val{font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:19px; line-height:1.1; color:var(--ink); white-space:nowrap;}
+.sum-val small{font-family:'Pretendard',sans-serif; font-size:11px; font-weight:800; color:var(--muted);}
+.sec-title{margin:16px 2px 8px; font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:19px; line-height:1.15;}
+.review-list{display:flex; flex-direction:column; gap:9px;}
+.rev-card{background:var(--paper); border:2.5px solid var(--ink); border-radius:16px; box-shadow:var(--shadow); padding:10px 12px;}
+.rev-top{display:flex; align-items:center; gap:5px; margin-bottom:6px; flex-wrap:wrap;}
+.rev-num{font-family:'Jua','Pretendard',sans-serif; font-size:12.5px; line-height:1.2; background:var(--ink); color:var(--yellow); border-radius:7px; padding:3px 7px 2px;}
+.rev-tag{font-family:'Jua','Pretendard',sans-serif; font-size:12px; color:#7A5A00; line-height:1.2;}
+.rev-quote{margin:0 0 7px; font-size:13.5px; font-weight:800; line-height:1.42; word-break:keep-all;}
+.rev-row{background:var(--cream); border:2px solid #E4D5A8; border-radius:11px; padding:7px 9px; margin-top:6px;}
+.rev-row .lab{display:inline-block; font-size:10px; font-weight:900; line-height:1.2; border-radius:6px; padding:2px 6px; margin-bottom:3px; background:var(--yellow); color:var(--ink); border:1.5px solid var(--ink);}
+.rev-row p{margin:0; font-size:12.8px; font-weight:700; line-height:1.44; word-break:keep-all; color:#3D3428;}
+.rev-row.answer{background:#E9F7EE; border-color:var(--green);}
+.rev-row.answer .lab{background:var(--green); color:#fff; border-color:var(--green);}
+.rev-row.answer p{font-weight:800; color:var(--ink);}
+.rev-row.picked{background:var(--red-soft); border-color:#E6A79A;}
+.rev-row.picked .lab{background:#A8321F; color:#fff; border-color:#A8321F;}
+.rev-row.picked .note{display:block; margin-top:3px; color:#A8321F; font-weight:800;}
+.rev-row.ca .lab{background:#FFC9A3;}
+.rev-row.tip .lab{background:#CDEFD8;}
+.rev-perfect{
+  background:var(--paper); border:2.5px solid var(--ink); border-radius:16px; box-shadow:var(--shadow);
+  padding:14px 12px; text-align:center; font-size:13.5px; font-weight:800; line-height:1.45; word-break:keep-all;
+}
+.rev-perfect b{font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:18px; display:block; margin-bottom:3px;}
+
+/* =========================================================
+   SHEET (summary / calculator / info)
+   ========================================================= */
+.sheet-backdrop{
+  position:fixed; inset:0; z-index:100; background:rgba(26,26,26,.56);
+  display:flex; align-items:flex-end; justify-content:center; animation:fadeIn .18s ease both;
+}
+.sheet{
+  width:100%; max-width:540px; max-height:90vh; max-height:90dvh;
+  background:var(--cream); border:3px solid var(--ink); border-bottom:none; border-radius:26px 26px 0 0;
+  box-shadow:0 -10px 30px rgba(0,0,0,.25); display:flex; flex-direction:column; overflow:hidden;
+  animation:sheetUp .28s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes sheetUp{from{transform:translateY(26px); opacity:.5;} to{transform:none; opacity:1;}}
+.sheet-grab{width:44px; height:5px; border-radius:999px; background:#C9B98F; margin:8px auto 2px; flex:0 0 auto;}
+.sheet-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:2px 14px 6px; flex:0 0 auto;}
+.sheet-head h2{margin:0; font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:21px; line-height:1.15;}
+.sheet-close{
+  flex:0 0 44px; width:44px; height:44px; border:2.5px solid var(--ink); border-radius:50%;
+  background:var(--paper); box-shadow:0 2px 0 var(--ink); display:grid; place-items:center; padding:0;
+}
+.sheet-close:active{transform:translateY(2px); box-shadow:none;}
+.sheet-close svg{width:18px; height:18px; display:block;}
+.sheet-tabs{display:flex; gap:6px; padding:0 14px 9px; flex:0 0 auto;}
+.sheet-tab{
+  flex:1 1 0; min-width:0; min-height:44px; border:2.5px solid var(--ink); border-radius:12px;
+  background:var(--paper); font-size:12.5px; font-weight:800; padding:5px 4px; box-shadow:0 2px 0 var(--ink);
+  white-space:nowrap; line-height:1.1;
+}
+.sheet-tab.active{background:var(--yellow); font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:14px; box-shadow:0 2px 0 var(--ink);}
+.sheet-tab:active{transform:translateY(2px); box-shadow:none;}
+.sheet-body{
+  overflow-y:auto; -webkit-overflow-scrolling:touch; padding:2px 14px calc(22px + env(safe-area-inset-bottom));
+  flex:1 1 auto; overscroll-behavior:contain;
+}
+.sheet-lead{margin:2px 2px 8px; font-size:12.5px; font-weight:700; color:#4A4030; line-height:1.45; word-break:keep-all;}
+.sheet-lead b{font-weight:900; color:var(--ink);}
+.sheet-note{margin:10px 2px 0; font-size:11.2px; font-weight:700; color:var(--muted); line-height:1.5; word-break:keep-all;}
+
+.cmp-wrap{border:2.5px solid var(--ink); border-radius:16px; overflow:hidden; background:var(--paper); box-shadow:0 3px 0 var(--ink);}
+table.cmp{width:100%; border-collapse:collapse; table-layout:fixed; font-size:12px;}
+.cmp th{background:var(--ink); color:var(--yellow); padding:9px 5px; font-size:11.5px; font-weight:800; text-align:center;}
+.cmp th:first-child{width:48%; text-align:left; padding-left:10px;}
+.cmp th:nth-child(2), .cmp th:nth-child(3){width:26%;}
+.cmp td{padding:7px 5px; border-top:1.5px solid #EADFC2; vertical-align:middle; font-weight:700; text-align:center;}
+.cmp td:first-child{padding-left:10px; text-align:left; color:#3D3428;}
+.cmp td:nth-child(2), .cmp td:nth-child(3){font-weight:900; white-space:nowrap; font-size:11.5px;}
+.cmp td small{display:block; font-weight:700; font-size:10px; color:var(--muted); line-height:1.25; margin-top:1px;}
+.cmp .yes{color:var(--green);}
+.cmp .no{color:var(--red);}
+.cmp tr:nth-child(even) td{background:#FFFAEC;}
+.cmp tr.grp td{background:var(--yellow-hi) !important; color:var(--ink); font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:12.5px; padding:6px 10px; border-top:2px solid var(--ink);}
+.cmp tr.grp:first-child td{border-top:none;}
+
+.calc-box{background:var(--paper); border:2.5px solid var(--ink); border-radius:18px; box-shadow:0 3px 0 var(--ink); padding:12px;}
+.calc-field{margin-bottom:10px;}
+.calc-field label{display:block; font-size:12.5px; font-weight:800; color:#4A4030; margin-bottom:5px;}
+.calc-input{display:flex; align-items:center; gap:8px; background:var(--cream); border:2.5px solid var(--ink); border-radius:14px; padding:0 12px;}
+.calc-input input{
+  flex:1 1 auto; min-width:0; width:100%; border:none; background:transparent; outline:none;
+  font-family:'JetBrains Mono','Pretendard',monospace; font-size:20px; font-weight:800; padding:10px 0; color:var(--ink);
+}
+.calc-input span{flex:0 0 auto; font-size:13px; font-weight:800; color:var(--muted);}
+.quick-hours{display:flex; gap:6px; margin-top:7px; flex-wrap:wrap;}
+.quick-hours button{
+  min-height:44px; padding:0 12px; border:2px solid var(--ink); border-radius:999px;
+  background:var(--paper); font-size:12.5px; font-weight:800; box-shadow:0 2px 0 var(--ink); line-height:1;
+}
+.quick-hours button.on{background:var(--yellow);}
+.quick-hours button:active{transform:translateY(2px); box-shadow:none;}
+.calc-hint{margin:4px 0 0; font-size:11px; font-weight:700; color:var(--muted); line-height:1.4;}
+.calc-result{margin-top:12px; border:2.5px solid var(--ink); border-radius:16px; padding:12px; background:var(--cream); box-shadow:0 3px 0 var(--ink);}
+.calc-result.ok{background:#F3FBE8;}
+.calc-result.no{background:var(--red-soft); border-color:var(--red);}
+.cr-status{
+  display:inline-block; font-family:'Jua','Pretendard',sans-serif; font-size:14px; line-height:1.1;
+  padding:5px 10px 4px; border-radius:999px; border:2px solid var(--ink); background:var(--yellow); margin-bottom:8px;
+}
+.calc-result.no .cr-status{background:#fff; color:#A8321F; border-color:var(--red);}
+.cr-main{margin:0 0 2px; font-family:'Jua','Pretendard',sans-serif; font-weight:400; font-size:26px; line-height:1.15; color:var(--ink); word-break:keep-all;}
+.cr-sub{margin:0 0 8px; font-size:12.3px; font-weight:800; color:#4A4030; line-height:1.4; word-break:keep-all;}
+.cr-rows{display:flex; flex-direction:column; gap:5px;}
+.cr-row{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:12.3px; font-weight:800; padding-top:5px; border-top:1.5px dashed #D9C99F;}
+.cr-row span{color:var(--muted);}
+.cr-row b{font-family:'JetBrains Mono','Pretendard',monospace; font-size:12.5px; text-align:right;}
+.cr-msg{margin:0; font-size:13px; font-weight:800; line-height:1.48; color:#8E2E28; word-break:keep-all;}
+.cr-msg b{font-weight:900;}
+
+.info-card{background:var(--paper); border:2.5px solid var(--ink); border-radius:16px; box-shadow:0 3px 0 var(--ink); padding:11px 12px; margin-top:9px;}
+.info-card:first-child{margin-top:0;}
+.info-badge{display:inline-block; font-size:10.5px; font-weight:900; line-height:1.2; background:var(--yellow); color:var(--ink); border:1.6px solid var(--ink); border-radius:6px; padding:2px 6px; margin-bottom:5px;}
+.info-card p{margin:0; font-size:12.5px; font-weight:700; line-height:1.5; color:#3D3428; word-break:keep-all;}
+.info-card p + p{margin-top:4px;}
+.info-card p b{font-weight:900; color:var(--ink);}
+.info-card ul{margin:0; padding-left:16px;}
+.info-card li{font-size:12.3px; font-weight:700; line-height:1.5; color:#3D3428; word-break:keep-all; margin-bottom:3px;}
+.info-card.call{border-color:var(--ink); background:#FFF8D6;}
+.call-title{margin:0 0 4px !important; font-family:'Jua','Pretendard',sans-serif; font-size:16px !important; font-weight:400 !important;}
+.call-title b{font-size:22px !important;}
+.call-btn{
+  display:inline-flex; align-items:center; justify-content:center; margin-top:8px; min-height:44px; padding:8px 14px;
+  background:var(--yellow); border:2.5px solid var(--ink); border-radius:12px; box-shadow:0 2px 0 var(--ink);
+  font-size:13px; font-weight:800; color:var(--ink); text-decoration:none;
+}
+.call-btn:active{transform:translateY(2px); box-shadow:none;}
+.info-card.warn{background:#FFF4E2;}
+
+@media (min-width:620px){
+  .sheet-backdrop{align-items:center; padding:18px;}
+  .sheet{border-bottom:3px solid var(--ink); border-radius:26px; max-height:86vh; max-height:86dvh;}
+}
+@media (max-width:365px){
+  .hud-top .logo{font-size:9px; padding:3px 6px 2px;}
+  .round-chip{font-size:13px; padding:4px 7px 3px;}
+  .timer{font-size:11.5px; padding:3px 7px 3px 4px;}
+  .opt{font-size:13.5px; padding:8px 10px 8px 8px; gap:8px;}
+  .q-text{font-size:17px;}
+  .btn-start .bt b{font-size:23px;}
+  .btn-sub{font-size:12.5px; gap:5px;}
+  .pills{gap:5px;}
+  .pill{font-size:10.8px; padding:5px 7px 4px;}
+}
+@media (min-width:860px){
+  #screenStart{padding-left:28px; padding-right:28px; padding-top:20px; padding-bottom:18px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important;}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== START ===================== -->
+  <section class="screen active" id="screenStart" aria-label="시작 화면">
+    <div class="st-main">
+    <div class="st-top">
+      <span class="logo">MEGA MGC COFFEE</span>
+      <span class="fresh-pill">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 l2.8 6.8 6.8 2.8 -6.8 2.8 -2.8 6.8 -2.8 -6.8 -6.8 -2.8 6.8 -2.8z" fill="#FFDD00"/></svg>
+        2027 최신 개정 반영
+      </span>
+    </div>
+
+    <div class="hero-card">
+      <svg class="hero-svg" viewBox="0 0 344 196" role="img" aria-label="저울과 근로계약서, 커피컵이 함께 놓인 그림">
+        <circle cx="172" cy="98" r="92" fill="#FFF4AE"/>
+        <circle cx="172" cy="98" r="92" fill="none" stroke="#FFD400" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round"/>
+        <ellipse cx="172" cy="180" rx="126" ry="9" fill="#E3B63A" opacity=".30"/>
+
+        <path d="M28 32 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z" fill="#FFDD00" stroke="#231F1A" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M324 76 l3.4 8 8 3.4 -8 3.4 -3.4 8 -3.4 -8 -8 -3.4 8 -3.4z" fill="#FFFFFF" stroke="#231F1A" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="48" cy="128" r="4" fill="#231F1A" opacity=".18"/>
+        <circle cx="252" cy="26" r="3.4" fill="#231F1A" opacity=".16"/>
+        <circle cx="26" cy="70" r="3" fill="#231F1A" opacity=".14"/>
+
+        <!-- balance scale -->
+        <g>
+          <rect x="46" y="164" width="68" height="13" rx="6.5" fill="#FFDD00" stroke="#231F1A" stroke-width="4"/>
+          <path d="M80 164 V94" stroke="#231F1A" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="80" cy="88" r="8.5" fill="#FFFDF7" stroke="#231F1A" stroke-width="4"/>
+          <path d="M32 100 Q80 82 128 100" fill="none" stroke="#231F1A" stroke-width="5" stroke-linecap="round"/>
+          <path d="M32 100 L17 136 M32 100 L47 136" stroke="#231F1A" stroke-width="3" stroke-linecap="round"/>
+          <path d="M13 136 H51 Q51 156 32 156 Q13 156 13 136 Z" fill="#FFFDF7" stroke="#231F1A" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M24 131 h16 l-1.8 10.5 a3.2 3.2 0 0 1 -3.2 2.8 h-6 a3.2 3.2 0 0 1 -3.2 -2.8z" fill="#FFDD00" stroke="#231F1A" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M40 134.5 h2.6 a3 3 0 0 1 0 6 h-1.8" fill="none" stroke="#231F1A" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M128 100 L113 136 M128 100 L143 136" stroke="#231F1A" stroke-width="3" stroke-linecap="round"/>
+          <path d="M109 136 H147 Q147 156 128 156 Q109 156 109 136 Z" fill="#FFFDF7" stroke="#231F1A" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M120 143 l6 6 l11 -12" fill="none" stroke="#1E7B45" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- labor contract -->
+        <g transform="rotate(-3 206 109)">
+          <rect x="154" y="42" width="104" height="134" rx="11" fill="#FFFDF7" stroke="#231F1A" stroke-width="4.5"/>
+          <path d="M154 53 a11 11 0 0 1 11 -11 h82 a11 11 0 0 1 11 11 v15 h-104z" fill="#FFDD00" stroke="#231F1A" stroke-width="4.5" stroke-linejoin="round"/>
+          <text x="206" y="65" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="15" fill="#231F1A">근로계약서</text>
+          <line x1="169" y1="88" x2="236" y2="88" stroke="#C9B580" stroke-width="5" stroke-linecap="round"/>
+          <line x1="169" y1="102" x2="216" y2="102" stroke="#C9B580" stroke-width="5" stroke-linecap="round"/>
+          <line x1="169" y1="116" x2="244" y2="116" stroke="#C9B580" stroke-width="5" stroke-linecap="round"/>
+          <line x1="169" y1="130" x2="206" y2="130" stroke="#C9B580" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="179" cy="147" r="7" fill="#E3F5E8" stroke="#1E7B45" stroke-width="2.6"/>
+          <path d="M175.5 147 l2.6 2.6 l4.4 -5" fill="none" stroke="#1E7B45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="199" cy="147" r="7" fill="#E3F5E8" stroke="#1E7B45" stroke-width="2.6"/>
+          <path d="M195.5 147 l2.6 2.6 l4.4 -5" fill="none" stroke="#1E7B45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="rotate(8 236 152)">
+            <circle cx="236" cy="152" r="17" fill="#FFDD00" stroke="#231F1A" stroke-width="3.6"/>
+            <path d="M236 142 l3 6.2 6.8 1 -4.9 4.8 1.2 6.8 -6.1 -3.2 -6.1 3.2 1.2 -6.8 -4.9 -4.8 6.8 -1z" fill="#FFFDF7" stroke="#231F1A" stroke-width="2" stroke-linejoin="round"/>
+          </g>
+        </g>
+
+        <!-- coffee cup -->
+        <g transform="rotate(5 299 132)">
+          <path d="M304 90 L312 52" stroke="#231F1A" stroke-width="8" stroke-linecap="round"/>
+          <path d="M304 90 L312 52" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round"/>
+          <rect x="274" y="88" width="50" height="15" rx="7.5" fill="#FFFDF7" stroke="#231F1A" stroke-width="4"/>
+          <path d="M278 103 h42 l-5 60 a7 7 0 0 1 -7 6 h-18 a7 7 0 0 1 -7 -6z" fill="#FFFDF7" stroke="#231F1A" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M277 126 h44 l-2 22 h-40z" fill="#FFDD00" stroke="#231F1A" stroke-width="3.6" stroke-linejoin="round"/>
+          <circle cx="290" cy="115" r="3.4" fill="#231F1A"/>
+          <circle cx="308" cy="115" r="3.4" fill="#231F1A"/>
+          <circle cx="291.2" cy="113.8" r="1.2" fill="#fff"/>
+          <circle cx="309.2" cy="113.8" r="1.2" fill="#fff"/>
+          <path d="M292 121 q7 7 14 0" fill="none" stroke="#231F1A" stroke-width="3.2" stroke-linecap="round"/>
+          <ellipse cx="282" cy="120" rx="4" ry="2.6" fill="#FF8E8E" opacity=".55"/>
+          <ellipse cx="316" cy="120" rx="4" ry="2.6" fill="#FF8E8E" opacity=".55"/>
+          <text x="299" y="142" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="10" fill="#231F1A" letter-spacing="1">MEGA</text>
+        </g>
+
+        <!-- 2027 sticker -->
+        <g transform="rotate(7 258 30)">
+          <rect x="228" y="14" width="60" height="32" rx="16" fill="#231F1A"/>
+          <text x="258" y="35" text-anchor="middle" font-family="Jua, Pretendard, sans-serif" font-size="17" fill="#FFDD00">2027</text>
+        </g>
+      </svg>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="title-kicker">2027 매장 필수!</span>
+      <span class="title-main">근로계약·<em>노동법</em> 퀴즈</span>
+    </h1>
+    <p class="hero-sub">점주님도, 알바분도 꼭 알아야 할 12가지</p>
+
+    <div class="pills" aria-label="핵심 키워드">
+      <span class="pill pill-y">최저임금 <b>10,700원</b></span>
+      <span class="pill"><b>4시간 휴게</b> 최신법</span>
+      <span class="pill"><b>주휴수당</b> 계산기</span>
+    </div>
+
+    <button class="btn-start" id="btnStart" type="button">
+      <span class="start-ico" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="21" fill="#231F1A"/>
+          <path d="M19 14.5 L34 24 L19 33.5 Z" fill="#FFDD00" stroke="#FFDD00" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="bt"><b>퀴즈 시작하기</b><span>12문항 · 약 5분 · O/X &amp; 4지선다</span></span>
+    </button>
+
+    <div class="sub-btns">
+      <button class="btn-sub" id="btnCalcStart" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="2.8" width="16" height="18.4" rx="3"/>
+          <rect x="7" y="6" width="10" height="4" rx="1"/>
+          <path d="M8 14h2M14 14h2M8 17.5h2M14 17.5h2"/>
+        </svg>
+        <span>주휴수당 계산기</span>
+      </button>
+      <button class="btn-sub" id="btnSummaryStart" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="3"/>
+          <path d="M3 9h18M9 9v11M15 9v11"/>
+        </svg>
+        <span>핵심 요약표</span>
+      </button>
+    </div>
+    </div>
+
+    <div class="st-foot">
+      <div id="startBestWrap"><p class="best-chip" id="startBest" hidden></p></div>
+      <p class="foot">고용노동부 법령·1350 안내 기준 · 2026.12.24 검증<br>교육용 안내이며 법적 자문을 대신하지 않아요</p>
+    </div>
+  </section>
+
+  <!-- ===================== GAME ===================== -->
+  <section class="screen" id="screenGame" aria-label="노동법 퀴즈">
+    <header class="hud" id="hud">
+      <div class="hud-inner">
+        <div class="hud-top">
+          <span class="logo">MEGA MGC COFFEE</span>
+          <span class="round-chip">문제 <b id="roundNow">1</b> / 12</span>
+          <span class="timer" id="timerBox" aria-label="경과 시간">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round">
+              <circle cx="12" cy="13.2" r="8.3" fill="#FFFDF7"/>
+              <path d="M12 8.8 v4.6 l3 2"/>
+              <path d="M9.4 2.4 h5.2"/>
+            </svg>
+            <span id="timerNum">00:00</span>
+          </span>
+          <button class="hud-btn" id="btnSheetGame" type="button" aria-label="핵심 요약표 열기">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A1A1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5.5 h16 M4 12 h16 M4 18.5 h10"/>
+            </svg>
+            요약
+          </button>
+        </div>
+        <div class="gauge-wrap">
+          <div class="gauge-bar" aria-hidden="true"><i id="gaugeFill"></i></div>
+          <span class="gauge-score">정답 <b id="scoreNow">0</b></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="play">
+      <article class="q-card" id="qCard">
+        <div class="q-meta">
+          <span class="tag tag-type" id="qType">4지선다</span>
+          <span class="tag tag-target" id="qTag">공통</span>
+          <span class="badge" id="qBadge">2027.1.1 적용</span>
+        </div>
+        <p class="q-topic" id="qTopic"></p>
+        <h1 class="q-text" id="qText"></h1>
+      </article>
+
+      <div class="options" id="options" role="group" aria-label="보기"></div>
+
+      <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+    </main>
+  </section>
+
+  <!-- ===================== RESULT ===================== -->
+  <section class="screen" id="screenResult" aria-label="결과">
+    <div class="res-top">
+      <span class="logo">MEGA MGC COFFEE</span>
+      <span class="tag">노동법 퀴즈 완료</span>
+    </div>
+
+    <div class="medal">
+      <svg viewBox="0 0 172 172" aria-hidden="true">
+        <path d="M58 118 L43 158 L66 147 L77 166 L89 127 Z" fill="#FF8E7A" stroke="#231F1A" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M114 118 L129 158 L106 147 L95 166 L83 127 Z" fill="#FF8E7A" stroke="#231F1A" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="86" cy="80" r="62" fill="#FFDD00" stroke="#231F1A" stroke-width="5"/>
+        <circle cx="86" cy="80" r="48" fill="#FFF9E6" stroke="#231F1A" stroke-width="3.6" stroke-dasharray="2 8" stroke-linecap="round"/>
+        <path d="M26 44 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" fill="#FFFFFF" stroke="#231F1A" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M148 98 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFFFFF" stroke="#231F1A" stroke-width="2.6" stroke-linejoin="round"/>
+      </svg>
+      <div class="medal-score"><b id="resScore">100</b><span>점</span></div>
+    </div>
+
+    <p class="res-cap">노동법 점수</p>
+    <h1 class="res-rank" id="resRank">노동법 만렙!</h1>
+    <p class="res-line" id="resLine"></p>
+    <p class="res-best" id="resBest"></p>
+
+    <div class="card sum-card">
+      <div class="card-head"><h2>오늘의 기록</h2><span id="resCountTop">12 / 12</span></div>
+      <div class="sum-grid">
+        <div class="sum-cell ok"><span class="sum-label">정답</span><span class="sum-val" id="sumCorrect">12<small> / 12</small></span></div>
+        <div class="sum-cell"><span class="sum-label">오답</span><span class="sum-val" id="sumWrong">0<small> 개</small></span></div>
+        <div class="sum-cell"><span class="sum-label">소요 시간</span><span class="sum-val" id="sumTime">00:00</span></div>
+      </div>
+    </div>
+
+    <h2 class="sec-title" id="reviewTitle">오답 복습 카드</h2>
+    <div class="review-list" id="reviewList"></div>
+
+    <button class="btn btn-primary btn-xl" id="btnRetry" type="button">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#1A1A1A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12a7 7 0 1 1 -2.05 -4.95"/>
+        <path d="M19 4v4.5h-4.5"/>
+      </svg>
+      다시 하기
+    </button>
+    <button class="btn" id="btnResultSheet" type="button" style="width:100%; margin-top:9px; min-height:50px; font-size:15px;">
+      핵심 요약표 · 주휴수당 계산기 보기
+    </button>
+    <button class="btn-text" id="btnHome" type="button">처음 화면으로</button>
+  </section>
+
+</div>
+
+<!-- ===================== SHEET ===================== -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <header class="sheet-head">
+      <h2 id="sheetTitle">핵심 요약</h2>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1A1A1A" stroke-width="2.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </header>
+    <nav class="sheet-tabs" role="tablist" aria-label="참고 자료">
+      <button class="sheet-tab active" id="tabBtnCompare" data-tab="compare" role="tab" type="button" aria-selected="true">5인 비교표</button>
+      <button class="sheet-tab" id="tabBtnCalc" data-tab="calc" role="tab" type="button" aria-selected="false">주휴수당 계산기</button>
+      <button class="sheet-tab" id="tabBtnInfo" data-tab="info" role="tab" type="button" aria-selected="false">기준·안내</button>
+    </nav>
+    <div class="sheet-body" id="sheetBody">
+
+      <section id="tab-compare" role="tabpanel" aria-labelledby="tabBtnCompare">
+        <p class="sheet-lead">상시 근로자 수에 따라 꼭 지켜야 할 규칙이 달라요. <b>2026.12.24 기준 현행</b></p>
+        <div class="cmp-wrap">
+          <table class="cmp">
+            <thead>
+              <tr><th>항목</th><th>5인 미만</th><th>5인 이상</th></tr>
+            </thead>
+            <tbody>
+              <tr class="grp"><td colspan="3">규모와 상관없이 모두 지켜요</td></tr>
+              <tr><td>근로계약서 교부<small>근로기준법 제17조</small></td><td><span class="yes">✓ 적용</span></td><td><span class="yes">✓ 적용</span></td></tr>
+              <tr><td>최저임금<small>최저임금법</small></td><td><span class="yes">✓ 적용</span></td><td><span class="yes">✓ 적용</span></td></tr>
+              <tr><td>휴게시간<small>제54조</small></td><td><span class="yes">✓ 적용</span></td><td><span class="yes">✓ 적용</span></td></tr>
+              <tr><td>주휴수당<small>제55조① · 주 15시간 이상</small></td><td><span class="yes">✓ 적용</span></td><td><span class="yes">✓ 적용</span></td></tr>
+              <tr><td>임금명세서<small>제48조②</small></td><td><span class="yes">✓ 적용</span></td><td><span class="yes">✓ 적용</span></td></tr>
+              <tr><td>해고예고 30일<small>제26조 · 3개월 미만 등 예외</small></td><td><span class="yes">✓ 적용</span></td><td><span class="yes">✓ 적용</span></td></tr>
+              <tr><td>퇴직금<small>퇴직급여법 · 1년 이상</small></td><td><span class="yes">✓ 적용</span></td><td><span class="yes">✓ 적용</span></td></tr>
+              <tr><td>연소자 보호<small>제66조 · 제69조 · 제70조</small></td><td><span class="yes">✓ 적용</span></td><td><span class="yes">✓ 적용</span></td></tr>
+              <tr class="grp"><td colspan="3">5인 이상 사업장만 (2026.12 기준)</td></tr>
+              <tr><td>연차 유급휴가<small>제60조</small></td><td><span class="no">✕ 미적용</span></td><td><span class="yes">✓ 적용</span></td></tr>
+              <tr><td>연장·야간·휴일 가산수당<small>제56조</small></td><td><span class="no">✕ 미적용</span></td><td><span class="yes">✓ 적용</span></td></tr>
+              <tr><td>근로시간 제한<small>제50조 · 제53조 (주 40 · 연장 12)</small></td><td><span class="no">✕ 미적용</span></td><td><span class="yes">✓ 적용</span></td></tr>
+              <tr><td>부당해고 제한·구제신청<small>제23조① · 제28조</small></td><td><span class="no">✕ 미적용</span></td><td><span class="yes">✓ 적용</span></td></tr>
+              <tr><td>관공서 공휴일 유급휴일<small>제55조②</small></td><td><span class="no">✕ 미적용</span></td><td><span class="yes">✓ 적용</span></td></tr>
+              <tr><td>휴업수당<small>제46조</small></td><td><span class="no">✕ 미적용</span></td><td><span class="yes">✓ 적용</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sheet-note">상시 근로자 수 = 법 적용 사유 발생일 전 1개월의 연인원 ÷ 같은 기간 가동일수 (아르바이트·단시간 포함, 점주 본인 제외).</p>
+        <p class="sheet-note">5인 미만 사업장에 대한 근로기준법 확대 적용은 사회적 대화를 거쳐 단계적으로 추진 중이며, 2026.12.24 기준으로는 아직 시행 전이에요.</p>
+      </section>
+
+      <section id="tab-calc" role="tabpanel" aria-labelledby="tabBtnCalc" hidden>
+        <p class="sheet-lead"><b>주휴수당 = 1일 소정근로시간 × 시급.</b> 주 5일·40시간 통상근로자 기준으로 간단히 계산해요.</p>
+        <div class="calc-box">
+          <div class="calc-field">
+            <label for="calcHours">4주 평균 1주 소정근로시간</label>
+            <div class="calc-input">
+              <input id="calcHours" type="number" inputmode="numeric" min="0" max="80" step="1" value="20" aria-describedby="calcHoursHint">
+              <span>시간</span>
+            </div>
+            <div class="quick-hours" aria-label="자주 쓰는 시간">
+              <button type="button" data-hours="15">15시간</button>
+              <button type="button" data-hours="20" class="on">20시간</button>
+              <button type="button" data-hours="30">30시간</button>
+              <button type="button" data-hours="40">40시간</button>
+            </div>
+            <p class="calc-hint" id="calcHoursHint">휴게시간을 뺀, 계약으로 정한 근로시간이에요.</p>
+          </div>
+          <div class="calc-field" style="margin-bottom:0;">
+            <label for="calcWage">시급</label>
+            <div class="calc-input">
+              <input id="calcWage" type="number" inputmode="numeric" min="0" step="10" value="10700">
+              <span>원</span>
+            </div>
+            <p class="calc-hint">기본값은 2027년 최저임금 10,700원이에요.</p>
+          </div>
+        </div>
+        <div class="calc-result" id="calcResult" aria-live="polite"></div>
+        <p class="sheet-note">주휴수당은 실제 연장근로가 아니라 소정근로시간을 기준으로 해요. 통상근로자의 소정근로일 수, 근무 편성에 따라 금액이 달라질 수 있어요(근로기준법 시행령 별표 2).</p>
+      </section>
+
+      <section id="tab-info" role="tabpanel" aria-labelledby="tabBtnInfo" hidden>
+        <div class="info-card">
+          <span class="info-badge">기준일</span>
+          <p><b>2026.12.24 검증 · 2027년 시행 반영</b></p>
+          <p>2027년 최저임금(2027.1.1. 적용), 4시간 휴게 선택제(2026.12.10. 시행), 시간 단위 연차(2027.6.10. 시행)까지 반영했어요.</p>
+        </div>
+        <div class="info-card">
+          <span class="info-badge">주요 근거</span>
+          <ul>
+            <li>최저임금법 · 고용노동부고시 제2026-60호(2027년 최저임금 10,700원)</li>
+            <li>근로기준법(법률 제21784호 · 법률 제21533호)</li>
+            <li>근로기준법 시행령 · 기간제 및 단시간근로자 보호 등에 관한 법률</li>
+            <li>근로자퇴직급여 보장법</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <span class="info-badge">연소자(18세 미만) 체크</span>
+          <ul>
+            <li>가족관계기록사항에 관한 증명서와 친권자·후견인 동의서를 사업장에 갖춰 두기(제66조)</li>
+            <li>근로조건을 서면으로 명시해 교부하기(제67조 제3항)</li>
+            <li>근로시간은 1일 7시간·1주 35시간, 합의 시 1일 1시간·1주 5시간 한도로 연장 가능(제69조)</li>
+            <li>오후 10시~오전 6시 야간근로와 휴일근로는 원칙적으로 금지. 동의와 고용노동부장관 인가가 있으면 예외(제70조 제2항)</li>
+          </ul>
+        </div>
+        <div class="info-card call">
+          <p class="call-title">고용노동부 고객상담센터 <b>1350</b></p>
+          <p>임금·근로계약·휴게·주휴수당 등 궁금한 점은 1350 전화 상담이나 관할 고용노동(지)청에서 확인하세요.</p>
+          <a class="call-btn" href="tel:1350">1350 전화 상담 열기</a>
+        </div>
+        <div class="info-card warn">
+          <span class="info-badge">확정 대기 · 참고</span>
+          <ul>
+            <li>시간 단위 연차의 구체적인 <b>시간 단위·일수 범위</b>는 대통령령으로 정해요. 2026.12.24 기준 시행령 개정은 확인되지 않았으니 시행 전 내용을 꼭 확인하세요.</li>
+            <li>5인 미만 사업장 근로기준법 확대 적용은 논의 중이며, 2026.12.24 기준 아직 시행 전이에요.</li>
+          </ul>
+        </div>
+        <p class="sheet-note">이 퀴즈는 대한민국 현행·2027년 시행 예정 법령과 고용노동부 안내를 바탕으로 한 일반 교육용 자료이며, 법적 자문을 대신하지 않아요. 구체적인 사안은 노무사·관할 고용노동(지)청·1350에 문의하세요.</p>
+      </section>
+
+    </div>
+  </section>
+</div>
+
+<div id="srStatus" class="sr-only" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var TOTAL = 12;
+  var BEST_KEY = 'labor-law-quiz:best';
+  var INK = '#1A1A1A';
+
+  /* ---------------- 12 questions (verified 2026-12-24) ---------------- */
+  var QUIZ = [
+    {
+      type: 'ox', tag: '공통', badge: '2027.1.1 적용', badgeTone: 'new', topic: '2027 최저임금',
+      q: '2027년 최저임금은 시급 10,700원, 월 209시간 기준 2,236,300원이다.',
+      answer: true, answerText: 'O (맞아요)',
+      evidence: '최저임금법 제10조 · 고용노동부고시 제2026-60호(2026.8.5) — 2027.1.1.~12.31. 적용. 시급 10,700원, 월 환산 2,236,300원(주 40시간·월 209시간 기준). 사업 종류별 구분 없이 모든 사업장에 동일 적용.',
+      caution: '2026년 시급은 10,320원이에요. 2027년 1월부터는 시급표와 급여 계산을 10,700원으로 바꿔 주세요.',
+      tip: '최저임금은 수습 감액·주휴수당과 겹쳐 실수하기 쉬워요. 1월 급여 마감 전에 매장 시급표를 한 번 더 확인하세요.',
+      wrongNote: '2026년 10,320원과 헷갈렸다면 주의! 2027년은 10,700원이에요.'
+    },
+    {
+      type: 'choice', tag: '점주 필수', badge: '2027.1.1 적용', badgeTone: 'new', topic: '수습 3개월 90% 감액',
+      q: '2027년 신규 채용한 직원에게 수습 3개월 동안 최저임금의 90%(9,630원)를 지급할 수 있는 경우는?',
+      options: [
+        { t: '1년 이상 기간을 정해 계약 + 수습 시작일부터 3개월 이내 + 단순노무직이 아닌 경우', ok: true },
+        { t: '6개월 단기 계약으로 채용하고 수습 3개월을 둔 경우', note: '6개월 계약은 감액 대상이 아니에요 — “1년 이상” 계약이 조건!' },
+        { t: '패스트푸드 준비·주방 보조 같은 단순노무직으로 1년 계약한 경우', note: '단순노무직은 수습이어도 최저임금 100% 지급!' },
+        { t: '근로계약서에 “수습”이라고만 적으면 기간·업무와 상관없이 가능', note: '“수습” 문구만으로는 부족해요. 계약기간·업무·수습 기간을 모두 확인!' }
+      ],
+      evidence: '최저임금법 제5조 제2항 · 같은 법 시행령 제3조 — ① 1년 이상의 기간을 정한 근로계약 ② 수습을 시작한 날부터 3개월 이내 ③ 단순노무업무로 고용노동부장관이 고시한 직종(한국표준직업분류 대분류 9)은 제외. 근로계약서·취업규칙 등에 수습 근거가 있어야 해요.',
+      caution: '90%를 적용하면 2027년 시급은 9,630원(10,700원 × 0.9)이에요. 계약기간이 1년 미만이면 수습이어도 감액할 수 없어요.',
+      tip: '단순노무직 해당 여부가 애매한 업무(음식 준비·주방 보조·매장 정리 등)라면 관할 고용노동지청 또는 1350에 먼저 확인하고, 수습 감액은 계약서에 분명히 적어 주세요.'
+    },
+    {
+      type: 'choice', tag: '점주 필수', badge: '5인 미만 포함', badgeTone: 'soft', topic: '근로계약서 교부',
+      q: '근로계약서 교부 의무에 대한 설명으로 옳은 것은?',
+      options: [
+        { t: '이메일·전자계약 앱 등 근로자가 열람·저장할 수 있는 전자문서로 보내도 되고, 5인 미만 매장도 교부해야 하며, 어기면 500만 원 이하 벌금 대상이다', ok: true },
+        { t: '서명을 받아 매장에 보관만 하면 근로자에게 교부한 것으로 본다', note: '서명만 받아 보관하면 교부가 아니에요. 근로자가 가질 수 있게 전달!' },
+        { t: '5인 미만 매장은 근로계약서를 꼭 주지 않아도 된다', note: '5인 미만도 계약서 교부는 필수예요.' },
+        { t: '18세 미만 알바는 부모 동의만 받으면 근로조건을 서면으로 적어 주지 않아도 된다', note: '18세 미만은 오히려 더 챙겨요: 가족관계증명서·친권자 동의서 비치 + 근로조건 서면 교부!' }
+      ],
+      evidence: '근로기준법 제17조 제2항(전자문서 포함 교부) · 제114조(500만 원 이하 벌금) · 제66조·제67조 제3항(18세 미만: 가족관계증명서와 친권자 동의서 비치, 근로조건 서면 교부) · 기간제법 제17조(기간제·단시간 서면 명시, 위반 시 500만 원 이하 과태료). 5인 미만에도 적용(대법원 2024.6.27. 2020도16541).',
+      caution: '회사 서버에만 저장하거나 서명만 받고 근로자에게 전달하지 않으면 교부로 보기 어려워요. 계약 체결 시점에 주고 발송 기록을 남기며, 계약서는 3년 보관하세요.',
+      tip: 'PDF·전자계약 앱은 수신 확인이 남는 방법으로 보내고, 종이 계약서는 한 부를 꼭 근로자에게 건네세요.'
+    },
+    {
+      type: 'choice', tag: '공통', badge: '2026.12.10 시행', badgeTone: 'new', topic: '4시간 휴게 선택제',
+      q: '오늘 딱 4시간 근무하는 알바에게 휴게시간을 어떻게 해야 할까요?',
+      options: [
+        { t: '근로자가 “휴게시간 없이 퇴근하고 싶다”고 명시적으로 요청하면 안 줘도 되지만, 요청이 없으면 30분 이상 줘야 해요', ok: true },
+        { t: '바쁘면 점주가 알아서 휴게시간을 빼고 퇴근시켜도 된다', note: '점주 일방 생략 불가! 근로자의 명시적 요청이 먼저예요.' },
+        { t: '4시간 30분으로 일하게 돼도 근로자가 요청했으면 휴게 없이 퇴근시켜도 된다', note: '4시간을 넘으면 적용 불가! 4시간 30분이면 30분 이상 휴게를 줘야 해요.' },
+        { t: '근로계약서에 “휴게시간 없음”이라고 미리 적어 두면 근로자는 나중에 바꿀 수 없다', note: '사전 요청은 가능하지만 근로자가 변경·철회할 수 있어야 해요.' }
+      ],
+      evidence: '근로기준법 제54조 제1항 단서(법률 제21784호, 2026.6.9. 개정 · 2026.12.10. 시행) — 근로시간이 4시간인 경우로서 근로자가 휴게시간을 이용하지 않을 것을 명시적으로 요청한 때에는 휴게시간을 부여하지 않을 수 있어요. 반차·연차·근로시간 단축 등으로 그날 4시간이 된 경우에도 적용돼요.',
+      caution: '주의점 3가지! ① 근로자의 명시적 요청(구두·서면·전산 가능, 기록 권장) ② 점주가 일방적으로 생략 불가 ③ 당일 근무가 4시간을 초과하면 적용 불가(8시간은 1시간 이상 휴게). 사전에 요청받았더라도 근로자가 필요할 때 변경·철회할 수 있게 해야 해요.',
+      tip: '4시간 선택제를 쓸 때는 근로자 요청 내용과 시각을 문자·전산으로 남겨 두면 다툼이 없어요. 사업장 사정·안전을 위해 요청이 있어도 휴게시간을 주는 것은 괜찮아요.'
+    },
+    {
+      type: 'ox', tag: '알바 필수', badge: '2027.6.10 시행', badgeTone: 'new', topic: '시간 단위 연차',
+      q: '2027년 6월 10일부터 5인 이상 사업장에서는 근로자가 대통령령으로 정하는 시간 단위·일수 범위에서 연차를 나누어 청구하면 사용자는 부여해야 하고, 연차 청구·사용을 이유로 불리한 처우를 하면 처벌 대상이 된다.',
+      answer: true, answerText: 'O (맞아요)',
+      evidence: '근로기준법 제60조 제5항·제9항(법률 제21784호, 2026.6.9. 개정 · 2027.6.10. 시행). 분할 청구를 거부하면 제110조 제1호(2년 이하 징역 또는 2천만 원 이하 벌금), 불리한 처우는 제114조 제1호(500만 원 이하 벌금).',
+      caution: '구체적인 시간 단위와 일수 범위는 대통령령에 위임되어 아직 확정 전이에요(2026.12.24 기준 시행령 개정 미확인). 시행 전 시행령 내용을 꼭 확인하세요. 5인 미만은 현행 연차 규정 적용 대상이 아니에요.',
+      tip: '시행 전이라도 취업규칙·근로계약에 시간 단위 연차를 미리 정해 둘 수 있어요. “반차·시간 단위 사용 시 불이익 없음”을 명시하면 좋아요.',
+      wrongNote: '5인 이상 사업장에서 2027.6.10.부터 시행되는 제도예요! 구체적인 시간 단위·일수는 대통령령으로 정해요.'
+    },
+    {
+      type: 'ox', tag: '공통', badge: '주휴수당', badgeTone: 'soft', topic: '주휴수당 기본 요건',
+      q: '주 15시간 이상 일하고 소정근로일을 모두 개근하면, 5인 미만 매장에서도 주휴수당을 줘야 한다. (지각·조퇴는 결근이 아니다)',
+      answer: true, answerText: 'O (맞아요)',
+      evidence: '근로기준법 제55조 제1항 · 시행령 제30조 제1항 · 제18조 제3항 — 4주 평균 1주 소정근로시간 15시간 이상 + 소정근로일 개근 + 1주간 근로관계 유지. 5인 미만에도 적용(시행령 별표 1). 지각·조퇴·휴가·휴일·휴업은 결근으로 보지 않아요(고용노동부 행정해석).',
+      caution: '기준은 실제 일한 연장근로가 아니라 계약으로 정한 소정근로시간이에요. 4주 평균 1주 15시간 미만이면 주휴수당 대상이 아니에요.',
+      tip: '주휴수당은 주 1회, 통상임금(보통 시급) 기준으로 1일 소정근로시간만큼 지급해요. 급여명세서에 “주휴수당” 항목을 따로 적어 주면 오해가 없어요.',
+      wrongNote: '5인 미만이어도 주휴수당은 적용돼요! 15시간 이상 + 개근이면 지급 대상이에요.'
+    },
+    {
+      type: 'choice', tag: '알바 필수', badge: '주휴수당', badgeTone: 'soft', topic: '주휴수당 계산',
+      q: '소정근로일 월~금, 하루 3시간(주 15시간)인 알바가 화요일에 20분 지각하고 금요일에 조퇴했어요. 이번 주 주휴수당은? (시급 10,700원, 통상근로자는 주 5일·40시간)',
+      options: [
+        { t: '지급해야 해요 — 지각·조퇴는 결근이 아니므로 3시간 × 10,700원 = 32,100원', ok: true },
+        { t: '지각·조퇴한 날이 있으니 결근으로 보아 지급하지 않아요', note: '지각·조퇴는 결근이 아니에요!' },
+        { t: '지각·조퇴한 시간만큼 빼고 지급해요', note: '지각·조퇴를 해도 주휴수당 금액은 그대로예요.' },
+        { t: '주 15시간 미만이라 지급 대상이 아니에요', note: '하루 3시간 × 5일 = 딱 15시간! 15시간 이상이면 대상이에요.' }
+      ],
+      evidence: '근로기준법 제55조 제1항 · 시행령 제30조 제1항 — 소정근로일에 결근하지 않으면 개근이에요. 지각·조퇴는 결근이 아니므로 주휴수당 발생 여부와 금액이 달라지지 않아요(고용노동부 1350 안내).',
+      caution: '계산: 1주 소정근로 15시간 ÷ 40시간 × 8시간 = 3시간 → 3시간 × 10,700원 = 32,100원이에요. 지각·조퇴를 이유로 주휴수당을 깎거나 안 주면 임금체불이 될 수 있어요.',
+      tip: '주휴수당 계산이 헷갈리면 앱의 “주휴수당 계산기”에 주 소정근로시간을 넣어 확인해 보세요.'
+    },
+    {
+      type: 'choice', tag: '알바 필수', badge: '마지막 주', badgeTone: 'soft', topic: '주휴수당과 퇴직',
+      q: '소정근로일이 월~금이고 주휴일이 일요일인 알바가 금요일까지 개근하고 토요일에 퇴사(퇴직일 토요일)했어요. 마지막 주 주휴수당은?',
+      options: [
+        { t: '지급하지 않아도 돼요 — 1주(7일)가 끝나기 전에 토요일 퇴직해 근로관계가 유지되지 않았어요', ok: true },
+        { t: '지급해야 해요 — 금요일까지 개근했으니 항상 받아요', note: '개근만으로는 부족해요 — 1주(일요일까지) 근로관계가 유지돼야 발생!' },
+        { t: '다음 주 월요일까지 출근해야만 받을 수 있어요', note: '다음 주 출근이 예정돼 있지 않아도, 1주간 재직하고 개근하면 발생해요.' },
+        { t: '퇴직하면 마지막 주 주휴수당은 어떤 경우에도 받을 수 없어요', note: '일요일까지 재직 후 다음 주 월요일에 퇴직하면 받을 수 있어요.' }
+      ],
+      evidence: '근로기준법 제55조 제1항 · 고용노동부 행정해석(2021.8.4. 변경) — 1주간 근로관계가 존속하고 소정근로일을 개근하면 다음 주 근무가 예정돼 있지 않아도 주휴수당이 발생해요. 다만 “1주(7일)간 근로관계 유지”가 전제예요.',
+      caution: '월~금 개근 후 토요일 퇴직 → 주휴일(일요일)까지 근로관계가 유지되지 않아 미발생. 일요일까지 재직하고 다음 주 월요일에 퇴직 → 발생해요. 퇴직일은 원칙적으로 마지막 근무일 다음 날이에요.',
+      tip: '마지막 근무일과 퇴직일이 다르면 주휴수당이 갈릴 수 있어요. 퇴사 처리 전에 퇴직일과 주휴일을 함께 확인하세요.'
+    },
+    {
+      type: 'ox', tag: '점주 필수', badge: '전 사업장', badgeTone: 'soft', topic: '임금명세서 교부',
+      q: '임금명세서 교부 의무는 5인 미만 매장에도 적용되며, 어기면 500만 원 이하의 과태료 대상이다.',
+      answer: true, answerText: 'O (맞아요)',
+      evidence: '근로기준법 제48조 제2항 · 시행령 제27조의2 · 제116조 제2항(500만 원 이하 과태료) — 2021.11.19.부터 모든 사업장의 사용자는 임금 지급 시 임금명세서를 서면 또는 전자문서(이메일·문자·카톡 등)로 교부해야 해요. 기재: 성명·생년월일 등, 지급일, 총액, 구성항목별 금액·계산방법, 공제내역 등.',
+      caution: '과태료는 근로자 1명 기준으로 부과될 수 있어요. 이름과 금액만 적은 간이 내역은 부족할 수 있으니 필수 항목을 확인하세요.',
+      tip: '고용노동부 “임금명세서 작성 프로그램”을 무료로 쓸 수 있어요. 이메일로 보낼 때는 반송되지 않았는지 확인하세요.',
+      wrongNote: '5인 미만도 포함! 2021.11.19.부터 모든 사업장에 적용돼요.'
+    },
+    {
+      type: 'choice', tag: '공통', badge: '2026.12 기준', badgeTone: 'soft', topic: '5인 미만 vs 5인 이상',
+      q: '상시 근로자 4명인 매장(5인 미만)에서도 반드시 지켜야 하는 것은?',
+      options: [
+        { t: '해고할 때 30일 전 예고 또는 30일분 이상의 통상임금 지급(계속근로 3개월 미만 등 예외)', ok: true },
+        { t: '연장·야간·휴일근로 가산수당 50% 지급', note: '가산수당(제56조)은 5인 이상부터예요.' },
+        { t: '1년 이상 근무자에게 15일의 연차 유급휴가 부여', note: '연차(제60조)는 5인 이상부터예요.' },
+        { t: '관공서 공휴일을 유급휴일로 보장', note: '관공서 공휴일 유급휴일(제55조 제2항)은 5인 이상부터예요.' }
+      ],
+      evidence: '근로기준법 제11조 · 시행령 별표 1 — 5인 미만에도 적용: 근로계약서 교부(제17조), 해고예고(제26조), 임금 전액 지급(제43조), 임금명세서(제48조 제2항), 휴게(제54조), 주휴일(제55조 제1항), 연소자 보호(제66조·제69조·제70조), 최저임금, 퇴직급여. 미적용: 연차(제60조), 연장·야간·휴일 가산수당(제56조), 근로시간 제한(제50조·제53조), 부당해고 제한·구제(제23조 제1항·제28조), 관공서 공휴일(제55조 제2항), 휴업수당(제46조).',
+      caution: '5인 미만에도 해고예고는 적용돼요. 다만 계속근로기간이 3개월 미만이거나 천재지변 등 예외가 있어요. “상시 근로자 수”는 사유 발생일 전 1개월 연인원 ÷ 가동일수로 계산해요(알바·단시간 포함, 점주 본인 제외).',
+      tip: '5인 미만 사업장에 근로기준법을 단계적으로 확대하는 논의가 진행 중이에요. 2026.12.24 기준으로는 아직 시행 전이에요.'
+    },
+    {
+      type: 'ox', tag: '공통', badge: '5인 미만 적용', badgeTone: 'soft', topic: '퇴직금',
+      q: '1년 이상 계속근로하고 4주 평균 주 15시간 이상 일했다면, 5인 미만 매장에서도 퇴직금을 지급해야 한다.',
+      answer: true, answerText: 'O (맞아요)',
+      evidence: '근로자퇴직급여보장법 제3조·제4조·제8조·제9조 — 모든 사업장(5인 미만 포함)에 적용. 계속근로기간 1년 이상 + 4주 평균 1주 소정근로시간 15시간 이상이면 계속근로기간 1년에 대해 30일분 이상의 평균임금을 퇴직금으로 지급해야 하고, 퇴직일부터 14일 이내에 지급해요.',
+      caution: '퇴직금 = 1일 평균임금 × 30일 × (총 재직일수 ÷ 365). 1년 미만이거나 4주 평균 주 15시간 미만이면 법정 퇴직금 대상이 아니에요.',
+      tip: '퇴직금은 재직기간의 평균임금으로 계산해요. 마지막 3개월 급여 내역을 미리 정리해 두면 계산이 쉬워요.',
+      wrongNote: '퇴직급여법은 5인 미만에도 적용돼요! 1년 이상 + 주 15시간 이상이면 대상이에요.'
+    },
+    {
+      type: 'ox', tag: '알바 필수', badge: '전 사업장', badgeTone: 'soft', topic: '임금 전액 지급 · 공제',
+      q: '알바가 실수로 물건을 파손하면, 점주는 근로자의 동의 없이 월급에서 그 값을 공제할 수 있다.',
+      answer: false, answerText: 'X (아니에요)',
+      evidence: '근로기준법 제43조 제1항 — 임금은 통화로 직접 근로자에게 전액 지급해야 하고, 법령 또는 단체협약에 특별한 규정이 있을 때만 공제할 수 있어요. 취업규칙·근로계약에 공제 조항이 있어도 효력이 없어요(대법원 2022.12.1. 2022다219540).',
+      caution: '근로자에게 손해배상 책임이 있더라도 동의 없이 임금에서 임의 공제하면 임금체불이에요. 2026.10.8.부터 임금 미지급은 5년 이하 징역 또는 5천만 원 이하 벌금 대상이에요(제107조 제1항).',
+      tip: '파손·실수는 사실관계를 확인하고 손해배상은 별도로 협의하세요. 임금 공제는 법령·단체협약 근거가 있을 때만 가능해요.',
+      wrongNote: '동의 없는 임금 공제는 위법! 임금은 전액 지급이 원칙이에요.'
+    }
+  ];
+
+  /* ---------------- shorthands ---------------- */
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function shuffle(arr){
+    var a = arr.slice(), i, j, t;
+    for (i = a.length - 1; i > 0; i--){
+      j = Math.floor(Math.random() * (i + 1));
+      t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function fmtTime(sec){
+    sec = Math.max(0, Math.floor(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function fmtNum(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  /* ---------------- state ---------------- */
+  var state = {
+    idx: 0, correct: 0, locked: false, answers: [],
+    options: [],        // shuffled options for current question
+    startTs: 0, elapsed: 0, timerId: null,
+    finished: false
+  };
+
+  /* ---------------- best record ---------------- */
+  function readBest(){
+    try{
+      var raw = localStorage.getItem(BEST_KEY);
+      if (!raw) return null;
+      var b = JSON.parse(raw);
+      if (b && typeof b.correct === 'number' && typeof b.total === 'number' && typeof b.score === 'number') return b;
+    }catch(e){}
+    return null;
+  }
+  function writeBest(b){
+    try{ localStorage.setItem(BEST_KEY, JSON.stringify(b)); }catch(e){}
+  }
+  function renderStartBest(){
+    var b = readBest(), wrap = $('startBest'), box = $('startBestWrap');
+    if (!b){ wrap.hidden = true; return; }
+    wrap.hidden = false;
+    wrap.innerHTML = '최고 기록 <b>' + b.correct + ' / ' + b.total + '</b> · ' + b.score + '점';
+  }
+
+  /* ---------------- screens ---------------- */
+  function showScreen(id){
+    var scr = document.querySelectorAll('.screen');
+    for (var i = 0; i < scr.length; i++) scr[i].classList.remove('active');
+    $(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- timer ---------------- */
+  function startTimer(){
+    stopTimer();
+    state.startTs = Date.now();
+    state.elapsed = 0;
+    $('timerNum').textContent = '00:00';
+    state.timerId = setInterval(function(){
+      state.elapsed = Math.floor((Date.now() - state.startTs) / 1000);
+      $('timerNum').textContent = fmtTime(state.elapsed);
+    }, 500);
+  }
+  function stopTimer(){
+    if (state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+  }
+
+  /* ---------------- game flow ---------------- */
+  function startQuiz(){
+    state.idx = 0; state.correct = 0; state.locked = false; state.answers = [];
+    state.finished = false;
+    startTimer();
+    showScreen('screenGame');
+    renderQuestion();
+  }
+
+  function buildOptions(q){
+    if (q.type === 'ox'){
+      var o = [
+        { t: 'O (맞아요)', ok: q.answer === true, mark: 'O', label: '맞아요' },
+        { t: 'X (아니에요)', ok: q.answer === false, mark: 'X', label: '아니에요' }
+      ];
+      return o;
+    }
+    return shuffle(q.options);
+  }
+
+  function renderQuestion(){
+    var q = QUIZ[state.idx];
+    state.locked = false;
+    state.options = buildOptions(q);
+
+    $('roundNow').textContent = String(state.idx + 1);
+    $('scoreNow').textContent = String(state.correct);
+    $('gaugeFill').style.width = (state.idx / TOTAL * 100) + '%';
+
+    $('qType').textContent = (q.type === 'ox' ? 'O/X' : '4지선다');
+    var tagEl = $('qTag');
+    tagEl.textContent = q.tag;
+    tagEl.className = 'tag tag-target' + (q.tag === '점주 필수' ? ' owner' : (q.tag === '알바 필수' ? ' staff' : ''));
+    var bEl = $('qBadge');
+    bEl.textContent = q.badge;
+    bEl.className = 'badge ' + (q.badgeTone === 'new' ? 'new' : 'soft');
+    $('qTopic').textContent = q.topic;
+    $('qText').textContent = q.q;
+
+    var box = $('options');
+    box.innerHTML = '';
+    box.className = 'options' + (q.type === 'ox' ? ' ox' : '');
+
+    for (var i = 0; i < state.options.length; i++){
+      (function(i){
+        var opt = state.options[i];
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt' + (q.type === 'ox' ? ' opt-ox' : '');
+        b.setAttribute('data-i', String(i));
+        if (q.type === 'ox') b.setAttribute('data-mark', opt.mark);
+        b.setAttribute('aria-label', (q.type === 'ox' ? opt.mark + ' ' + opt.label : (i + 1) + '번 ' + opt.t));
+        if (q.type === 'ox'){
+          b.innerHTML = '<span class="ox-mark">' + opt.mark + '</span><span class="ox-label">' + opt.label + '</span>';
+        } else {
+          b.innerHTML = '<span class="opt-num">' + (i + 1) + '</span><span class="opt-txt">' + esc(opt.t) + '</span>';
+        }
+        b.addEventListener('click', function(){ pick(i); });
+        box.appendChild(b);
+      })(i);
+    }
+
+    var fb = $('feedback');
+    fb.hidden = true;
+    fb.innerHTML = '';
+    $('srStatus').textContent = '문제 ' + (state.idx + 1) + '번. ' + q.q;
+  }
+
+  function pick(i){
+    if (state.locked) return;
+    state.locked = true;
+    var q = QUIZ[state.idx];
+    var picked = state.options[i];
+    var isOk = !!picked.ok;
+    if (isOk) state.correct++;
+
+    var btns = $('options').querySelectorAll('.opt');
+    for (var k = 0; k < btns.length; k++){
+      var b = btns[k], o = state.options[k];
+      b.disabled = true;
+      if (o.ok){
+        b.classList.add('correct');
+        var f = el('span', 'opt-flag', '정답');
+        b.appendChild(f);
+      } else if (k === i){
+        b.classList.add('wrong');
+        var f2 = el('span', 'opt-flag mine', '내 선택');
+        b.appendChild(f2);
+      } else {
+        b.classList.add('dim');
+      }
+    }
+
+    var correctOpt = null;
+    for (var c = 0; c < state.options.length; c++) if (state.options[c].ok){ correctOpt = state.options[c]; break; }
+
+    state.answers.push({
+      qi: state.idx, ok: isOk,
+      pickedText: picked.t, pickedNote: picked.note || '',
+      correctText: correctOpt.t
+    });
+
+    $('scoreNow').textContent = String(state.correct);
+    $('gaugeFill').style.width = ((state.idx + 1) / TOTAL * 100) + '%';
+
+    renderFeedback(q, picked, isOk, correctOpt);
+    $('srStatus').textContent = (isOk ? '정답이에요. ' : '아쉬워요. 정답은 ' + correctOpt.t + '. ') + q.evidence;
+  }
+
+  function renderFeedback(q, picked, isOk, correctOpt){
+    var fb = $('feedback');
+    var html = '';
+    html += '<div class="fb-head">';
+    if (isOk){
+      html += '<span class="fb-badge ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1E7B45"/><path d="M7.5 12.4 l3 3 l6 -6.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>정답이에요!</span>';
+    } else {
+      html += '<span class="fb-badge miss"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#C93F2B"/><path d="M8.2 8.2 l7.6 7.6 M15.8 8.2 l-7.6 7.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>아쉬워요!</span>';
+    }
+    html += '<span class="fb-note">' + esc(q.topic) + '</span></div>';
+
+    if (!isOk){
+      html += '<div class="fb-row picked"><span class="lab">내가 고른 답</span><p>' + esc(picked.t) + '</p>' + (picked.note ? '<p class="note">' + esc(picked.note) + '</p>' : '') + '</div>';
+      html += '<div class="fb-row answer"><span class="lab">정답</span><p>' + esc(correctOpt.t) + '</p></div>';
+    } else {
+      html += '<div class="fb-row answer"><span class="lab">정답</span><p>' + esc(correctOpt.t) + '</p></div>';
+    }
+    html += '<div class="fb-row ev"><span class="lab">근거 조항</span><p>' + esc(q.evidence) + '</p></div>';
+    html += '<div class="fb-row ca"><span class="lab">주의점</span><p>' + esc(q.caution) + '</p></div>';
+    html += '<div class="fb-row tip"><span class="lab">현장 팁</span><p>' + esc(q.tip) + '</p></div>';
+    html += '<button class="btn btn-primary btn-next" id="btnNext" type="button">' + (state.idx === TOTAL - 1 ? '결과 보기' : '다음 문제') + '</button>';
+    fb.innerHTML = html;
+    fb.hidden = false;
+    $('btnNext').addEventListener('click', nextQuestion);
+
+    setTimeout(function(){
+      try{ fb.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){ fb.scrollIntoView(); }
+    }, 70);
+  }
+
+  function nextQuestion(){
+    if (!state.locked) return;
+    if (state.idx < TOTAL - 1){
+      state.idx++;
+      renderQuestion();
+      window.scrollTo(0, 0);
+    } else {
+      finishQuiz();
+    }
+  }
+
+  function gradeFor(correct){
+    if (correct === TOTAL) return { title: '노동법 만렙!', line: '12문항 모두 정답! 점주님도 알바님도 든든해요.' };
+    if (correct >= 10) return { title: '베테랑 매니저', line: '거의 다 맞혔어요! 틀린 문항만 복습하면 완벽해요.' };
+    if (correct >= 8) return { title: '꼼꼼한 준비왕', line: '핵심은 잘 잡았어요. 오답 복습 카드로 마무리해요.' };
+    if (correct >= 6) return { title: '한 번 더 복습!', line: '헷갈리는 주의점이 있어요. 요약표를 보고 다시 도전해요.' };
+    return { title: '기초부터 차근차근', line: '오답 복습 카드를 읽고 핵심 요약표부터 확인해요.' };
+  }
+
+  function finishQuiz(){
+    stopTimer();
+    state.elapsed = Math.floor((Date.now() - state.startTs) / 1000);
+    state.finished = true;
+
+    var correct = state.correct;
+    var pct = Math.round(correct / TOTAL * 100);
+    var g = gradeFor(correct);
+
+    $('resScore').textContent = String(pct);
+    $('resRank').textContent = g.title;
+    $('resLine').textContent = g.line;
+    $('resCountTop').textContent = correct + ' / ' + TOTAL;
+    $('sumCorrect').innerHTML = correct + '<small> / ' + TOTAL + '</small>';
+    $('sumWrong').innerHTML = (TOTAL - correct) + '<small> 개</small>';
+    $('sumTime').textContent = fmtTime(state.elapsed);
+
+    var best = readBest();
+    var isNew = !best || correct > best.correct || (correct === best.correct && state.elapsed < (best.seconds || 999999));
+    if (isNew){
+      best = { correct: correct, total: TOTAL, score: pct, seconds: state.elapsed, date: todayStr() };
+      writeBest(best);
+    }
+    var bestEl = $('resBest');
+    if (isNew){
+      bestEl.className = 'res-best new';
+      bestEl.innerHTML = '새 최고 기록! ' + best.correct + ' / ' + best.total + ' · ' + best.score + '점<span class="new-badge">NEW</span>';
+    } else {
+      bestEl.className = 'res-best';
+      bestEl.textContent = '최고 기록 ' + best.correct + ' / ' + best.total + ' · ' + best.score + '점';
+    }
+
+    renderReview();
+    showScreen('screenResult');
+  }
+
+  function renderReview(){
+    var list = $('reviewList');
+    list.innerHTML = '';
+    var wrongs = [];
+    for (var i = 0; i < state.answers.length; i++) if (!state.answers[i].ok) wrongs.push(state.answers[i]);
+
+    if (!wrongs.length){
+      var p = el('div', 'rev-perfect');
+      p.innerHTML = '<b>복습할 오답이 없어요!</b>' + TOTAL + '문항 만점을 축하해요. 매장에서도 오늘 배운 그대로 지켜 주세요!';
+      list.appendChild(p);
+      return;
+    }
+
+    for (var w = 0; w < wrongs.length; w++){
+      (function(a){
+        var q = QUIZ[a.qi];
+        var card = el('div', 'rev-card');
+        var html = '';
+        html += '<div class="rev-top"><span class="rev-num">Q' + (a.qi + 1) + '</span><span class="rev-tag">' + esc(q.tag) + ' · ' + esc(q.topic) + '</span></div>';
+        html += '<p class="rev-quote">' + esc(q.q) + '</p>';
+        html += '<div class="rev-row picked"><span class="lab">내가 고른 답</span><p>' + esc(a.pickedText) + (a.pickedNote ? '<span class="note">' + esc(a.pickedNote) + '</span>' : '') + '</p></div>';
+        html += '<div class="rev-row answer"><span class="lab">정답</span><p>' + esc(a.correctText) + '</p></div>';
+        html += '<div class="rev-row"><span class="lab">근거 조항</span><p>' + esc(q.evidence) + '</p></div>';
+        html += '<div class="rev-row ca"><span class="lab">주의점</span><p>' + esc(q.caution) + '</p></div>';
+        html += '<div class="rev-row tip"><span class="lab">현장 팁</span><p>' + esc(q.tip) + '</p></div>';
+        card.innerHTML = html;
+        list.appendChild(card);
+      })(wrongs[w]);
+    }
+  }
+
+  /* ---------------- sheet ---------------- */
+  var sheetOpen = false;
+  var activeTab = 'compare';
+
+  function switchTab(tab){
+    activeTab = tab;
+    var tabs = document.querySelectorAll('.sheet-tab');
+    for (var i = 0; i < tabs.length; i++){
+      var on = tabs[i].getAttribute('data-tab') === tab;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var panels = ['compare', 'calc', 'info'];
+    for (var p = 0; p < panels.length; p++){
+      $('tab-' + panels[p]).hidden = panels[p] !== tab;
+    }
+    $('sheetTitle').textContent = tab === 'compare' ? '5인 미만 vs 5인 이상' : (tab === 'calc' ? '주휴수당 계산기' : '기준 · 안내');
+    $('sheetBody').scrollTop = 0;
+    if (tab === 'calc') updateCalc();
+  }
+
+  function openSheet(tab){
+    switchTab(tab || 'compare');
+    $('sheetBackdrop').hidden = false;
+    sheetOpen = true;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){ try{ $('sheetClose').focus(); }catch(e){} }, 40);
+  }
+  function closeSheet(){
+    $('sheetBackdrop').hidden = true;
+    sheetOpen = false;
+    document.body.style.overflow = '';
+  }
+
+  /* ---------------- weekly holiday pay calculator ---------------- */
+  function updateCalc(){
+    var hoursRaw = parseFloat($('calcHours').value);
+    var wageRaw = parseFloat($('calcWage').value);
+    var out = $('calcResult');
+    var hOk = isFinite(hoursRaw) && hoursRaw > 0;
+    var wOk = isFinite(wageRaw) && wageRaw > 0;
+
+    if (!hOk || !wOk){
+      out.className = 'calc-result no';
+      out.innerHTML = '<span class="cr-status">입력 확인</span><p class="cr-msg">주 소정근로시간과 시급을 <b>0보다 큰 숫자</b>로 입력해 주세요.</p>';
+      return;
+    }
+
+    if (hoursRaw < 15){
+      out.className = 'calc-result no';
+      out.innerHTML =
+        '<span class="cr-status">주휴수당 미대상</span>' +
+        '<p class="cr-msg">4주 평균 1주 소정근로시간이 <b>15시간 미만</b>이면 주휴수당은 발생하지 않아요.</p>' +
+        '<p class="cr-sub" style="margin-top:6px;">주 15시간 이상이면 대상이에요. 입력한 시간: ' + (Math.round(hoursRaw * 100) / 100) + '시간</p>';
+      return;
+    }
+
+    var over = hoursRaw > 40;
+    var capped = Math.min(hoursRaw, 40);
+    var holidayHours = capped / 40 * 8;
+    var weekly = Math.round(holidayHours * wageRaw);
+    var monthly = Math.round(weekly * 4.345);
+    var hh = Math.round(holidayHours * 100) / 100;
+
+    out.className = 'calc-result ok';
+    out.innerHTML =
+      '<span class="cr-status">주휴수당 대상</span>' +
+      '<p class="cr-main">주휴수당 <b>' + fmtNum(weekly) + '원</b></p>' +
+      '<p class="cr-sub">주휴시간 ' + hh + '시간 × 시급 ' + fmtNum(wageRaw) + '원</p>' +
+      '<div class="cr-rows">' +
+        '<div class="cr-row"><span>주휴시간 (주 ' + capped + '시간 ÷ 40 × 8)</span><b>' + hh + '시간</b></div>' +
+        '<div class="cr-row"><span>1주 주휴수당</span><b>' + fmtNum(weekly) + '원</b></div>' +
+        '<div class="cr-row"><span>월 환산 (약 4.345주)</span><b>' + fmtNum(monthly) + '원</b></div>' +
+      '</div>' +
+      (over ? '<p class="sheet-note" style="margin-top:8px;">40시간을 초과한 부분은 연장근로이므로 주휴시간 계산에는 최대 40시간까지만 반영했어요.</p>' : '');
+  }
+
+  /* ---------------- events ---------------- */
+  $('btnStart').addEventListener('click', startQuiz);
+
+  $('btnCalcStart').addEventListener('click', function(){ openSheet('calc'); });
+  $('btnSummaryStart').addEventListener('click', function(){ openSheet('compare'); });
+  $('btnSheetGame').addEventListener('click', function(){ openSheet('compare'); });
+  $('btnResultSheet').addEventListener('click', function(){ openSheet('compare'); });
+
+  $('sheetClose').addEventListener('click', closeSheet);
+  $('sheetBackdrop').addEventListener('click', function(e){ if (e.target === $('sheetBackdrop')) closeSheet(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && sheetOpen) closeSheet();
+  });
+  var tabBtns = document.querySelectorAll('.sheet-tab');
+  for (var t = 0; t < tabBtns.length; t++){
+    (function(b){
+      b.addEventListener('click', function(){ switchTab(b.getAttribute('data-tab')); });
+    })(tabBtns[t]);
+  }
+
+  $('btnRetry').addEventListener('click', startQuiz);
+  $('btnHome').addEventListener('click', function(){
+    stopTimer();
+    renderStartBest();
+    showScreen('screenStart');
+  });
+
+  $('calcHours').addEventListener('input', function(){
+    var v = $('calcHours').value;
+    var qb = document.querySelectorAll('.quick-hours button');
+    for (var i = 0; i < qb.length; i++) qb[i].classList.toggle('on', qb[i].getAttribute('data-hours') === v);
+    updateCalc();
+  });
+  $('calcWage').addEventListener('input', updateCalc);
+  var quickBtns = document.querySelectorAll('.quick-hours button');
+  for (var qbI = 0; qbI < quickBtns.length; qbI++){
+    (function(b){
+      b.addEventListener('click', function(){
+        $('calcHours').value = b.getAttribute('data-hours');
+        var all = document.querySelectorAll('.quick-hours button');
+        for (var i = 0; i < all.length; i++) all[i].classList.toggle('on', all[i] === b);
+        updateCalc();
+      });
+    })(quickBtns[qbI]);
+  }
+
+  /* ---------------- init ---------------- */
+  renderStartBest();
+  updateCalc();
+
+})();
+</script>
+</body>
+</html>
